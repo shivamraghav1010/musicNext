@@ -29,17 +29,16 @@ const FeaturedCourses = () => {
                     Learn With The Best</p>
             </div>
         </div>
-        <div className='mt-10'>
-        <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 justify-center'>
+        <div className='mt-15 max-w-7xl mx-auto'>
+        <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-9 gap-x-10 '>
               {
                 FeaturedCourses.map((course:Course)=>(
-                    <div key={course.id} className='flex justify-center'>
-                       <BackgroundGradient className="flex flex-col rounded-[22px]
-                         dark:bg-zinc-900 overflow-hidden h-full max-w-sm">
+                    <div key={course.id} className='flex justify-center '>
+                       <BackgroundGradient className="flex flex-col rounded-[22px] bg-black overflow-hidden h-full max-w-sm border border-white/20">
                             <div className='p-4 sm:p-6 flex flex-col items-center text-center flex-grow'>
-                                <p className="text-lg sm:text-xl text-black mt-4 mb-2 dark:text-neutral-200">{course.title}</p>
-                                <p className="text-sm text-neutral-600 dark:text-neutral-400 flex-grow">{course.description}</p>
-                                <Link href={`/courses/${course.slug}`} className='mt-4 px-4 py-2 rounded-lg border border-neutral-600 text-neutral-700 bg-white hover:bg-gray-100 transition duration-200'>
+                                <p className="text-lg sm:text-xl text-white mt-4 mb-2">{course.title}</p>
+                                <p className="text-sm text-neutral-400  flex-grow">{course.description}</p>
+                                <Link href={`/courses/${course.slug}`} className='mt-4 px-2 py-2 rounded-lg border border-neutral-600 text-neutral-700 bg-white hover:bg-gray-100 transition duration-200'>
                                     View Course</Link>
                             </div>
                        </BackgroundGradient>
@@ -49,7 +48,7 @@ const FeaturedCourses = () => {
         </div>
         </div>
         <div className='mt-20 text-center'>
-             <Link href={"/courses"} className='px-4 py-4  rounded-lg border border-neutral-600 text-neutral-700 bg-white hover:bg-grey-100 transition duration-200'>
+             <Link href={"/courses"} className='px-3 py-3  rounded-lg border border-neutral-600 text-neutral-700 bg-white hover:bg-grey-100 transition duration-200'>
              View All Courses</Link>
             </div>
         

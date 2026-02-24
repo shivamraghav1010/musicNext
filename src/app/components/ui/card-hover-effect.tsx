@@ -10,6 +10,7 @@ export const HoverEffect = ({
   className,
 }: {
   items: {
+    id: number;
     title: string;
     description: string;
     link: string;
@@ -28,7 +29,7 @@ export const HoverEffect = ({
       {items.map((item, idx) => (
         <a
           href={item?.link}
-          key={item?.link}
+          key={item?.id}
           className="relative group  block p-2 h-full w-full"
           onMouseEnter={() => setHoveredIndex(idx)}
           onMouseLeave={() => setHoveredIndex(null)}
@@ -40,7 +41,7 @@ export const HoverEffect = ({
                 layoutId="hoverBackground"
                 initial={{ opacity: 0 }}
                 animate={{
-                  opacity: 1,
+                  opacity: 0.1,
                   transition: { duration: 0.15 },
                 }}
                 exit={{
@@ -70,7 +71,7 @@ export const Card = ({
   return (
     <div
       className={cn(
-        "rounded-2xl h-full w-full p-4 overflow-hidden bg-black border border-transparent dark:border-white/[0.2] group-hover:border-slate-700 relative z-20",
+        "rounded-2xl h-full w-full px-6 py-7 overflow-hidden bg-black border border-transparent dark:border-white/[0.2] group-hover:border-slate-700 relative z-20",
         className
       )}
     >
@@ -88,7 +89,7 @@ export const CardTitle = ({
   children: React.ReactNode;
 }) => {
   return (
-    <h4 className={cn("text-zinc-100 font-bold tracking-wide mt-4", className)}>
+    <h4 className={cn("text-zinc-100 text-xl font-bold tracking-wide mt-4", className)}>
       {children}
     </h4>
   );
@@ -107,7 +108,7 @@ export const CardDescription = ({
         className
       )}
     >
-      {children}
+      <i>{children}</i>
     </p>
   );
 };

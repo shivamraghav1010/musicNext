@@ -1,29 +1,40 @@
 "use client";
-
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { InfiniteMovingCards } from "./ui/infinite-moving-cards";
+import { cn } from "@/app/utils/utils";
 
-export function InfiniteMovingCardsDemo() {
+export default function MusicSchoolTestimonials() {
   return (
-    <div className="h-[40rem] w-full dark:bg-black dark:bg-grid-white/[0.02] relative flex flex-col items-center justify-center overflow-hidden">
-
-              <div className="mt-20"></div>
-            <h2 className="text-3xl font-bold text-center mb-8 text-white">
-                Heart Our Harmony: Voices Of Success
-            </h2>
-
-              <div className="flex justify-center w-full overflow-hidden px-4 sm:px-6 lg:px-8">
-                <div className="w-full max-w-6xl">
-                     <InfiniteMovingCards
-                     items={musicSchoolTestimonials}
-                     direction="right"
-                     speed="slow"
-                      />
-                </div>
-              </div>
-        </div>
+    <div className="h-[40rem] w-full bg-black relative flex flex-col items-center justify-center overflow-hidden">
       
-    
+      {/* Grid Layer: Dark grey lines on black */}
+      <div
+        className={cn(
+          "absolute inset-0 z-0",
+          "[background-size:40px_40px]",
+          "[background-image:linear-gradient(to_right,#334155_1px,transparent_1px),linear-gradient(to_bottom,#1f2937_1px,transparent_1px)]",
+        )}
+      />
+
+      {/* Radial Mask: Fades the grid out so the center is clear */}
+      <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)] z-0"></div>
+
+      <div className="relative z-10 flex flex-col items-center">
+        <h2 className="text-3xl md:text-5xl font-bold text-center mb-12 text-white">
+          Hear our Harmony: Voices of Success
+        </h2>
+
+        <div className="flex justify-center w-full overflow-hidden px-4 sm:px-6 lg:px-8">
+          <div className="w-full max-w-6xl">
+            <InfiniteMovingCards
+              items={musicSchoolTestimonials}
+              direction="right"
+              speed="slow"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 

@@ -3,14 +3,17 @@ import React, { useState } from "react";
 import { HoveredLink, Menu, MenuItem, ProductItem } from "./ui/navbar-menu";
 import { cn } from "../utils/utils";
 import Link from "next/link";
+import { BackgroundGradient } from "./ui/background-gradient";
 
 
 function Navbar({ className }: { className?: string }) {
     const [active, setActive] = useState<string | null>(null);
   return (
     <div
-       className={cn("fixed top-10 inset-x-0 max-w-2xl mx-auto z-50", className)}
+       className={cn("fixed top-10 inset-x-0 max-w-lg mx-auto z-50", className)}
     >
+         <BackgroundGradient containerClassName="rounded-full p-[2px]"> 
+
         <Menu setActive={setActive}>
             <Link href={"/"}>
               <MenuItem setActive={setActive} active={active} item="Home">
@@ -18,7 +21,7 @@ function Navbar({ className }: { className?: string }) {
             </Link>
             <MenuItem setActive={setActive} active={active} item="Our Courses">
                 <div className="flex flex-col space-y-4 text-sm">
-                    <HoveredLink href="/courses"> Our Courses</HoveredLink>
+                    
                     <HoveredLink href="/courses">All Courses</HoveredLink>
                     <HoveredLink href="/courses">Basic Music Theory</HoveredLink>
                     <HoveredLink href="/courses">Advance Composition</HoveredLink>
@@ -33,7 +36,7 @@ function Navbar({ className }: { className?: string }) {
 
             
         </Menu>
-    
+          </BackgroundGradient>
     </div>
   )
 }

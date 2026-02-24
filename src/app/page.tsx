@@ -2,7 +2,7 @@ import Image from "next/image";
 import HeroSection from "./components/HeroSection";
 import FeaturedCourses from "./components/FeaturedCourses";
 import { StickyScrollRevealDemo } from "./components/scrollEffect";
-import { InfiniteMovingCardsDemo } from "./components/infiniteMoving";
+import MusicSchoolTestimonials from "./components/infiniteMoving";
 import UpcomingWebinars from "./components/upcomingWebinars";
 import { AnimatedTooltipPreview } from "./components/instructors";
 import Footer from "./components/ui/Footer";
@@ -15,7 +15,7 @@ export default function Home() {
                 <HeroSection/>
                 <FeaturedCourses/>
                 <StickyScrollRevealDemo/>
-                <InfiniteMovingCardsDemo/>
+                <MusicSchoolTestimonials/>
                 <UpcomingWebinars/>
                 <AnimatedTooltipPreview/>
                 <Footer/>

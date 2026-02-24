@@ -15,7 +15,7 @@ export default function ThreeDCardDemo() {
               <div className="flex gap-2 flex-wrap justify-center">
                        
             {courseData.courses.map((course) => (  
-                <CardContainer className="inter-var">          
+                <CardContainer className="inter-var" key={course.id}>          
       <CardBody className=" m-4  relative group/card  dark:hover:shadow-2xl dark:hover:shadow-emerald-500/[0.1] dark:bg-black
          dark:border-white/[0.2] border-black/[0.1] w-auto sm:w-[33rem] h-auto rounded-xl p-8 border  ">
         <CardItem
